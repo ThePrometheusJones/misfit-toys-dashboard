@@ -1,0 +1,21 @@
+[package]
+name = "lc-server"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lc-core = { path = "../lc-core" }
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+axum = { version = "0.8", features = ["ws", "macros"] }
+tower = { version = "0.5", features = ["timeout"] }
+tower-http = { version = "0.6", features = ["cors", "compression-gzip", "fs", "trace"] }
+futures = "0.3"

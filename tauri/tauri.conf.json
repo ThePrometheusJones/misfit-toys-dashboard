@@ -1,0 +1,45 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nickkuk/nickkuk.github.io/main/tauri2/tauri.conf.json",
+  "productName": "Lab Control",
+  "version": "0.1.0",
+  "identifier": "com.fabricnerd.lab-control",
+  "build": {
+    "beforeDevCommand": "",
+    "devUrl": "http://localhost:7800",
+    "beforeBuildCommand": "cd ../crates/lc-frontend && trunk build --release",
+    "frontendDist": "../crates/lc-frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Lab Control",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' http://localhost:7800 ws://localhost:7800 https://100.118.94.13:7800 wss://100.118.94.13:7800"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "linux": {
+      "deb": {
+        "depends": []
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+/target
+/crates/lc-frontend/dist
+*.swp
+*.swo
+.DS_Store

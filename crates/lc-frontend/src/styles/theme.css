@@ -1,0 +1,83 @@
+/* Lab Control — Electron Blue Theme */
+:root {
+    --lc-bg-primary: #0a0e1a;
+    --lc-bg-secondary: #111827;
+    --lc-bg-card: #1a2035;
+    --lc-bg-input: #0f1629;
+    --lc-accent: #3b82f6;
+    --lc-accent-hover: #60a5fa;
+    --lc-accent-dim: #1e3a5f;
+    --lc-accent-glow: rgba(59, 130, 246, 0.15);
+    --lc-text-primary: #e2e8f0;
+    --lc-text-secondary: #94a3b8;
+    --lc-text-muted: #64748b;
+    --lc-success: #22c55e;
+    --lc-warning: #f59e0b;
+    --lc-danger: #ef4444;
+    --lc-border: #1e293b;
+    --lc-border-focus: #3b82f6;
+    --lc-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --lc-radius: 8px;
+    --lc-radius-sm: 4px;
+    --lc-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --lc-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --lc-sidebar-width: 220px;
+    --lc-topbar-height: 56px;
+    --lc-card-glow: 0 0 15px rgba(59, 130, 246, 0.1);
+}
+
+/* E-Ink Display Mode — for Boox Palma */
+:root[data-theme="eink"] {
+    --lc-bg-primary: #ffffff;
+    --lc-bg-secondary: #f5f5f5;
+    --lc-bg-card: #ffffff;
+    --lc-bg-input: #f0f0f0;
+    --lc-accent: #000000;
+    --lc-accent-hover: #333333;
+    --lc-accent-dim: #e0e0e0;
+    --lc-accent-glow: none;
+    --lc-text-primary: #000000;
+    --lc-text-secondary: #333333;
+    --lc-text-muted: #666666;
+    --lc-success: #000000;
+    --lc-warning: #000000;
+    --lc-danger: #000000;
+    --lc-border: #333333;
+    --lc-border-focus: #000000;
+    --lc-shadow: none;
+    --lc-card-glow: none;
+}
+
+:root[data-theme="eink"] * {
+    animation: none !important;
+    transition: none !important;
+}
+
+:root[data-theme="eink"] .nav-item {
+    padding: 14px 16px;
+    min-height: 48px;
+}
+
+:root[data-theme="eink"] .node-card {
+    min-height: 120px;
+}
+
+:root[data-theme="eink"] .btn {
+    min-height: 48px;
+    min-width: 80px;
+}
+
+:root[data-theme="eink"] .status-dot.online {
+    background: #000;
+}
+
+:root[data-theme="eink"] .service-badge.running {
+    background: #000;
+    color: #fff;
+}
+
+:root[data-theme="eink"] .service-badge.stopped {
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+}

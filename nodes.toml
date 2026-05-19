@@ -1,0 +1,52 @@
+poll_interval_secs = 30
+ssh_timeout_secs = 5
+
+[[nodes]]
+id = "camelot"
+name = "Camelot"
+host = "192.168.0.138"
+user = "ken"
+role = "Central hub, dev box, Guinevere"
+tailscale_ip = "100.118.94.13"
+services = ["guinevere", "ollama", "fish-speech"]
+
+[[nodes]]
+id = "the-forge"
+name = "The Forge"
+host = "192.168.0.16"
+user = "ken-rhude"
+role = "PostgreSQL DB server"
+services = ["postgresql"]
+
+[[nodes]]
+id = "sauron"
+name = "Sauron"
+host = "192.168.0.20"
+user = "ken"
+role = "Jetson Orin Nano, security, crawlers"
+services = ["mathis-watchdog"]
+
+[[nodes]]
+id = "optiplex"
+name = "OptiPlex 7050"
+host = "192.168.0.17"
+user = "ken"
+role = "NAS, ZFS backups"
+services = ["zfs"]
+
+[[nodes]]
+id = "thinkpad"
+name = "ThinkPad T480s"
+host = "192.168.0.169"
+user = "ken"
+role = "Mobile laptop"
+tailscale_ip = "100.79.19.107"
+services = []
+
+[[nodes]]
+id = "macair"
+name = "MacAir"
+host = "100.88.178.106"
+user = "kenrhude"
+role = "Mac operator console"
+services = []
