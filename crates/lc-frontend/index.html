@@ -6,9 +6,21 @@
     <title>Lab Control</title>
     <link data-trunk rel="css" href="src/styles/theme.css">
     <link data-trunk rel="css" href="src/styles/main.css">
+    <link data-trunk rel="copy-dir" href="static/xterm">
+    <link rel="stylesheet" href="xterm/xterm.min.css">
+    <script src="xterm/xterm.min.js"></script>
+    <script src="xterm/addon-fit.min.js"></script>
     <link data-trunk rel="rust" data-wasm-opt="z">
 </head>
 <body>
+    <script>
+        // Theme initialization — check URL param or localStorage
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            var theme = params.get('theme') || localStorage.getItem('lc-theme');
+            if (theme) document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <div id="app"></div>
 </body>
 </html>

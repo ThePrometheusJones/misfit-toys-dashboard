@@ -61,17 +61,10 @@ pub fn TerminalPage() -> impl IntoView {
 
             // Construct terminal: new Terminal(opts)
             let ctor: &js_sys::Function = terminal_class.unchecked_ref();
-            let terminal = match ctor.call1(&JsValue::UNDEFINED, &opts) {
-                Ok(t) => {
-                    // call1 doesn't use `new`, we need Reflect::construct
-                    // Actually use the new operator
-                    let args = js_sys::Array::new();
-                    args.push(&opts.into());
-                    match js_sys::Reflect::construct(ctor, &args) {
-                        Ok(t) => t,
-                        Err(e) => { web_sys::console::error_1(&e); return; }
-                    }
-                }
+            let args = js_sys::Array::new();
+            args.push(&opts.into());
+            let terminal: JsValue = match js_sys::Reflect::construct(ctor, &args) {
+                Ok(t) => t,
                 Err(e) => { web_sys::console::error_1(&e); return; }
             };
 

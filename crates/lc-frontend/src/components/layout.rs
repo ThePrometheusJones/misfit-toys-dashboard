@@ -1,6 +1,7 @@
 use leptos::prelude::*;
 use leptos_router::components::Outlet;
 use leptos_router::hooks::use_navigate;
+use wasm_bindgen::JsCast;
 
 #[component]
 pub fn AppShell() -> impl IntoView {
@@ -19,6 +20,23 @@ pub fn AppShell() -> impl IntoView {
         if current_path.get() == path { "nav-item active" } else { "nav-item" }
     };
 
+    let toggle_theme = move |_: web_sys::MouseEvent| {
+        let window = web_sys::window().unwrap();
+        let doc = window.document().unwrap();
+        let root = doc.document_element().unwrap();
+        let current = root.get_attribute("data-theme").unwrap_or_default();
+        let next = if current == "eink" { "" } else { "eink" };
+        if next.is_empty() {
+            let _ = root.remove_attribute("data-theme");
+        } else {
+            let _ = root.set_attribute("data-theme", next);
+        }
+        // Persist to localStorage
+        if let Ok(Some(storage)) = window.local_storage() {
+            let _ = storage.set_item("lc-theme", next);
+        }
+    };
+
     view! {
         <div class="app-shell">
             <nav class="sidebar">
@@ -34,8 +52,8 @@ pub fn AppShell() -> impl IntoView {
                 </div>
 
                 <div class="nav-section" style="margin-top: auto;">
-                    <div class="theme-toggle" id="theme-toggle">
-                        "Theme"
+                    <div class="theme-toggle" on:click=toggle_theme>
+                        "Toggle E-Ink"
                     </div>
                 </div>
             </nav>
