@@ -43,14 +43,14 @@ lab-control/
 ### Setup
 
 ```bash
-git clone https://github.com/YOUR_USER/lab-control.git
-cd lab-control
+git clone https://github.com/ThePrometheusJones/misfit-toys-dashboard.git
+cd misfit-toys-dashboard
 
 # Configure your nodes
 cp nodes.toml.example nodes.toml
 # Edit nodes.toml with your lab's IPs, users, and capabilities
 
-# Build and run
+# Build and run (web mode)
 ./scripts/dev.sh
 # Open http://localhost:7800
 ```
@@ -58,6 +58,7 @@ cp nodes.toml.example nodes.toml
 ### Desktop App (Tauri)
 
 ```bash
+cd misfit-toys-dashboard
 cargo install tauri-cli
 ./scripts/tauri-dev.sh
 ```
