@@ -1,5 +1,6 @@
 /target
 /crates/lc-frontend/dist
+nodes.toml
 *.swp
 *.swo
 .DS_Store

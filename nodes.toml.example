@@ -1,0 +1,60 @@
+# Lab Control — Node Configuration
+#
+# Copy this file to nodes.toml and edit with your lab's details.
+# Each [[nodes]] entry defines a machine to monitor.
+
+poll_interval_secs = 30
+ssh_timeout_secs = 5
+
+[[nodes]]
+id = "server-1"
+name = "Main Server"
+host = "192.168.1.10"
+user = "admin"
+role = "Primary workstation"
+services = ["docker", "postgresql"]
+has_gpu = true
+ollama_port = 11434
+
+[[nodes]]
+id = "nas"
+name = "NAS Box"
+host = "192.168.1.20"
+user = "admin"
+role = "Storage server"
+services = ["zfs"]
+
+[[nodes]]
+id = "laptop"
+name = "ThinkPad"
+host = "192.168.1.30"
+user = "admin"
+role = "Mobile workstation"
+has_battery = true
+
+[[nodes]]
+id = "mac"
+name = "MacBook"
+host = "192.168.1.40"
+user = "admin"
+role = "Mac workstation"
+is_macos = true
+has_battery = true
+
+# Node config options:
+#   id           - unique identifier (used in URLs)
+#   name         - display name
+#   host         - IP address or hostname (SSH must be reachable)
+#   user         - SSH username
+#   port         - SSH port (default: 22)
+#   role         - description shown on dashboard
+#   tailscale_ip - optional Tailscale IP for remote access
+#   services     - list of services to monitor (see below)
+#   has_gpu      - enable GPU monitoring (rocm-smi / nvidia-smi)
+#   has_battery  - enable battery monitoring
+#   is_macos     - use macOS commands instead of Linux
+#   ollama_port  - if ollama runs on this node, its port
+#
+# Supported services:
+#   "postgresql", "docker", "ollama", "zfs", and any custom
+#   name (uses pgrep -f <name> to check if running)
