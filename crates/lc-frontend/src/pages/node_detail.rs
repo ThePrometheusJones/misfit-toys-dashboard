@@ -123,9 +123,18 @@ pub fn NodeDetailPage() -> impl IntoView {
                         }
                     });
 
-                    // Network connections
+                    // Packet ticker — 15 lines, expanded view
+                    let packet_lines_expanded = sys.network.as_ref().map(|net| {
+                        net.connections.iter().rev().take(15).map(|c| {
+                            let css = format!("packet-line {}", c.traffic_class);
+                            let label = format!("\u{2192} {} {} {}", c.remote_addr, c.state, c.process.chars().take(20).collect::<String>());
+                            view! { <div class=css>{label}</div> }
+                        }).collect::<Vec<_>>()
+                    });
+
+                    // Full connection table
                     let conn_rows = sys.network.as_ref().map(|net| {
-                        net.connections.iter().take(20).map(|c| {
+                        net.connections.iter().take(30).map(|c| {
                             let class = format!("traffic-{}", c.traffic_class);
                             let state = c.state.clone();
                             let local = c.local_addr.clone();
@@ -209,6 +218,13 @@ pub fn NodeDetailPage() -> impl IntoView {
                                 <tbody>{disk_rows}</tbody>
                             </table>
                         </div>
+
+                        {packet_lines_expanded.map(|lines| view! {
+                            <div class="info-card wide">
+                                <h3>"Live Packets"</h3>
+                                <div class="packet-ticker-expanded">{lines}</div>
+                            </div>
+                        })}
 
                         {conn_rows.map(|rows| view! {
                             <div class="info-card wide">

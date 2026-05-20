@@ -65,6 +65,9 @@ async fn main() -> anyhow::Result<()> {
         config: config.clone(),
     };
 
+    // Deploy poll scripts to all reachable nodes
+    lc_core::poller::deploy_scripts(&config).await;
+
     // Spawn background poller
     tokio::spawn(lc_core::poller::start_polling(config, nodes));
 

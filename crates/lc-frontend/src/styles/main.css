@@ -605,6 +605,50 @@ body {
     color: var(--lc-text-muted);
 }
 
+/* === Packet Ticker (3-line on cards) === */
+.packet-ticker {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--lc-border);
+    overflow: hidden;
+    max-height: 54px;
+}
+
+.packet-line {
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    line-height: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: packetSlideIn 0.3s ease;
+}
+
+.packet-line.internal { color: var(--lc-success); }
+.packet-line.known { color: var(--lc-accent); }
+.packet-line.unknown { color: var(--lc-danger); }
+
+@keyframes packetSlideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Packet Ticker Expanded (15-line on detail page) === */
+.packet-ticker-expanded {
+    max-height: 290px;
+    overflow-y: auto;
+    background: var(--lc-bg-primary);
+    border: 1px solid var(--lc-border);
+    border-radius: var(--lc-radius-sm);
+    padding: 8px 12px;
+}
+
+.packet-ticker-expanded .packet-line {
+    font-size: 12px;
+    line-height: 19px;
+    padding: 1px 0;
+}
+
 /* === Responsive === */
 @media (max-width: 768px) {
     .app-shell {

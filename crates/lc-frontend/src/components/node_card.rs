@@ -151,14 +151,34 @@ pub fn NodeCard(node: NodeStatusData) -> impl IntoView {
     let name = node.name.clone();
     let role = node.role.clone();
 
+    // Extract packet ticker lines (3 most recent connections)
+    let packet_lines: Vec<(String, String)> = node.system.as_ref()
+        .and_then(|s| s.network.as_ref())
+        .map(|net| {
+            net.connections.iter().rev().take(3).map(|c| {
+                let label = format!("{} {}", c.remote_addr, c.process.chars().take(15).collect::<String>());
+                (c.traffic_class.clone(), label)
+            }).collect()
+        })
+        .unwrap_or_default();
+
     let (cpu_pct, mem_percent, load_str, uptime_str, activity, gpu_line, battery_line) =
         if let Some(ref sys) = node.system {
             let cpu = sys.cpu_percent.unwrap_or(0.0);
-            let gpu = sys.gpus.first().map(|g| {
-                format!("GPU: {:.0}% | {}C", g.utilization_percent, g.temperature_c.unwrap_or(0))
-            });
+            let gpu = if !sys.gpus.is_empty() {
+                let parts: Vec<String> = sys.gpus.iter().map(|g| {
+                    let short_name = if g.name.contains("3090") { "3090Ti" }
+                        else if g.name.contains("890") { "890M" }
+                        else if g.name.contains("Orin") { "Orin" }
+                        else { &g.name };
+                    format!("{}:{:.0}%", short_name, g.utilization_percent)
+                }).collect();
+                Some(parts.join(" | "))
+            } else {
+                None
+            };
             let batt = sys.battery.as_ref().map(|b| {
-                format!("BAT: {}% {}", b.capacity_percent, b.status)
+                format!("{}% {}", b.capacity_percent, b.status)
             });
             (
                 cpu,
@@ -239,6 +259,13 @@ pub fn NodeCard(node: NodeStatusData) -> impl IntoView {
                     </div>
                 })}
             </div>
+            {(!packet_lines.is_empty()).then(|| {
+                let lines = packet_lines.into_iter().map(|(class, label)| {
+                    let css = format!("packet-line {class}");
+                    view! { <div class=css>{format!("\u{2192} {label}")}</div> }
+                }).collect::<Vec<_>>();
+                view! { <div class="packet-ticker">{lines}</div> }
+            })}
         </div>
     }
 }
