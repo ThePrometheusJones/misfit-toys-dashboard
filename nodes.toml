@@ -9,6 +9,8 @@ user = "ken"
 role = "Central hub, dev box, Guinevere"
 tailscale_ip = "100.118.94.13"
 services = ["guinevere", "ollama", "fish-speech"]
+has_gpu = true
+ollama_port = 11434
 
 [[nodes]]
 id = "the-forge"
@@ -25,6 +27,7 @@ host = "192.168.0.20"
 user = "ken"
 role = "Jetson Orin Nano, security, crawlers"
 services = ["mathis-watchdog"]
+has_gpu = true
 
 [[nodes]]
 id = "optiplex"
@@ -42,6 +45,7 @@ user = "ken"
 role = "Mobile laptop"
 tailscale_ip = "100.79.19.107"
 services = []
+has_battery = true
 
 [[nodes]]
 id = "macair"
@@ -50,3 +54,5 @@ host = "100.88.178.106"
 user = "kenrhude"
 role = "Mac operator console"
 services = []
+is_macos = true
+has_battery = true

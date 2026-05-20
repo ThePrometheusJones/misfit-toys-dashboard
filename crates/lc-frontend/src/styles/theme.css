@@ -81,3 +81,34 @@
     color: #000;
     border: 2px solid #000;
 }
+
+:root[data-theme="eink"] .activity-badge.active {
+    background: #000;
+    color: #fff;
+}
+
+:root[data-theme="eink"] .activity-badge.idle {
+    background: #e0e0e0;
+    color: #000;
+    border: 1px solid #000;
+}
+
+:root[data-theme="eink"] .traffic-internal td,
+:root[data-theme="eink"] .traffic-known td,
+:root[data-theme="eink"] .traffic-unknown td {
+    color: #000;
+}
+
+:root[data-theme="eink"] .traffic-unknown td {
+    font-weight: 700;
+}
+
+:root[data-theme="eink"] .battery-fill.high,
+:root[data-theme="eink"] .battery-fill.mid,
+:root[data-theme="eink"] .battery-fill.low {
+    background: #000;
+}
+
+:root[data-theme="eink"] .llm-badge {
+    border: 2px solid #000;
+}

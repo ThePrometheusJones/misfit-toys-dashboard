@@ -1,8 +1,9 @@
+pub mod capture;
 pub mod nodes;
 pub mod terminal;
 
 use axum::Router;
-use axum::routing::get;
+use axum::routing::{get, post};
 use tower_http::services::{ServeDir, ServeFile};
 
 use crate::state::AppState;
@@ -14,6 +15,7 @@ pub fn api_router() -> Router<AppState> {
         .route("/api/nodes/{id}", get(nodes::get_node))
         .route("/api/config", get(nodes::get_config))
         .route("/api/terminal/{node_id}", get(terminal::terminal_ws))
+        .route("/api/capture/{node_id}", post(capture::capture_traffic))
 }
 
 pub fn static_router(dist_dir: &str) -> Router<AppState> {

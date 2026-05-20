@@ -466,6 +466,145 @@ body {
     overflow: hidden;
 }
 
+/* === Activity Badge === */
+.activity-badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-left: auto;
+}
+
+.activity-badge.active {
+    background: rgba(34, 197, 94, 0.2);
+    color: var(--lc-success);
+}
+
+.activity-badge.idle {
+    background: rgba(100, 116, 139, 0.2);
+    color: var(--lc-text-muted);
+}
+
+.activity-badge.offline {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--lc-danger);
+}
+
+/* === Network Traffic Colors === */
+.traffic-internal td { color: var(--lc-success); }
+.traffic-known td { color: var(--lc-accent); }
+.traffic-unknown td { color: var(--lc-danger); }
+
+/* === Battery === */
+.battery-indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.battery-bar {
+    width: 60px;
+    height: 18px;
+    border: 2px solid var(--lc-border);
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.battery-fill {
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+.battery-fill.high { background: var(--lc-success); }
+.battery-fill.mid { background: var(--lc-warning); }
+.battery-fill.low { background: var(--lc-danger); }
+
+.battery-text {
+    font-size: 14px;
+    color: var(--lc-text-primary);
+}
+
+/* === LLM Badges === */
+.llm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.llm-badge {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--lc-bg-primary);
+    border: 1px solid var(--lc-border);
+    border-radius: var(--lc-radius-sm);
+}
+
+.llm-name {
+    font-family: var(--lc-font-mono);
+    font-size: 13px;
+    color: var(--lc-text-primary);
+}
+
+.llm-status {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--lc-success);
+}
+
+/* === Capture === */
+.card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.card-header-row h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--lc-text-muted);
+    margin: 0;
+}
+
+.btn-capture {
+    font-size: 11px;
+    padding: 4px 10px;
+}
+
+.capture-result {
+    background: var(--lc-bg-primary);
+    border: 1px solid var(--lc-border);
+    padding: 12px;
+    border-radius: var(--lc-radius);
+    font-family: var(--lc-font-mono);
+    font-size: 11px;
+    white-space: pre;
+    overflow-x: auto;
+    max-height: 300px;
+    margin-bottom: 12px;
+    color: var(--lc-text-secondary);
+}
+
+/* === Process Table === */
+.process-table td {
+    font-family: var(--lc-font-mono);
+    font-size: 12px;
+}
+
+/* === Detail sub-text === */
+.detail-sub {
+    font-size: 11px;
+    color: var(--lc-text-muted);
+}
+
 /* === Responsive === */
 @media (max-width: 768px) {
     .app-shell {

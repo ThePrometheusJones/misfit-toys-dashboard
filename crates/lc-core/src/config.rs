@@ -21,6 +21,14 @@ pub struct NodeConfig {
     pub tailscale_ip: Option<String>,
     #[serde(default)]
     pub services: Vec<String>,
+    #[serde(default)]
+    pub has_gpu: bool,
+    #[serde(default)]
+    pub has_battery: bool,
+    #[serde(default)]
+    pub is_macos: bool,
+    #[serde(default)]
+    pub ollama_port: Option<u16>,
 }
 
 fn default_poll_interval() -> u64 {
