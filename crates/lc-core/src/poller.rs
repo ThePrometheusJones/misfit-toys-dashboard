@@ -30,7 +30,7 @@ echo "===PROCS==="; ps aux -r 2>/dev/null | head -11 || echo "";"#,
         );
         if config.has_battery {
             script.push_str(
-                "\necho \"===BATTERY===\"; pmset -g batt 2>/dev/null || echo \"nobatt\";",
+                "\necho '===BATTERY==='; pmset -g batt 2>/dev/null || echo nobatt;",
             );
         }
     } else {
@@ -50,12 +50,15 @@ echo "===PROCS==="; ps aux --sort=-%cpu 2>/dev/null | head -11 || echo "";"#,
         );
         if config.has_battery {
             script.push_str(
-                "\necho \"===BATTERY===\"; echo \"capacity:\"; cat /sys/class/power_supply/BAT*/capacity 2>/dev/null || echo \"0\"; echo \"status:\"; cat /sys/class/power_supply/BAT*/status 2>/dev/null || echo \"Unknown\";",
+                r#"
+echo '===BATTERY==='; echo 'capacity:'; cat /sys/class/power_supply/BAT*/capacity 2>/dev/null || echo '0'; echo 'status:'; cat /sys/class/power_supply/BAT*/status 2>/dev/null || echo 'Unknown';"#,
             );
         }
         if config.has_gpu {
             script.push_str(
-                "\necho \"===GPU===\"; if [ -x /opt/rocm/bin/rocm-smi ]; then _gu=$(/opt/rocm/bin/rocm-smi --showuse 2>/dev/null | grep 'GPU use (%)' | head -1 | rev | cut -d' ' -f1 | rev); _gm=$(/opt/rocm/bin/rocm-smi --showmemuse 2>/dev/null | grep 'VRAM' | head -1 | rev | cut -d' ' -f1 | rev); _gt=$(/opt/rocm/bin/rocm-smi --showtemp 2>/dev/null | grep 'edge' | head -1 | rev | cut -d' ' -f1 | rev); echo \"ROCM:util=${_gu:-0},vram=${_gm:-0},temp=${_gt:-0}\"; elif command -v nvidia-smi >/dev/null 2>&1; then nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu --format=csv,noheader,nounits 2>/dev/null || echo nogpu; else echo nogpu; fi;",
+                // GPU section uses raw string to avoid quote escaping issues
+                r#"
+echo '===GPU==='; if [ -x /opt/rocm/bin/rocm-smi ]; then _gu=$(/opt/rocm/bin/rocm-smi --showuse 2>/dev/null | grep 'GPU use (%)' | head -1 | rev | cut -d' ' -f1 | rev); _gm=$(/opt/rocm/bin/rocm-smi --showmemuse 2>/dev/null | grep 'VRAM' | head -1 | rev | cut -d' ' -f1 | rev); _gt=$(/opt/rocm/bin/rocm-smi --showtemp 2>/dev/null | grep 'edge' | head -1 | rev | cut -d' ' -f1 | rev); echo "ROCM:util=${_gu:-0},vram=${_gm:-0},temp=${_gt:-0}"; elif command -v nvidia-smi >/dev/null 2>&1; then nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu --format=csv,noheader,nounits 2>/dev/null || echo nogpu; else echo nogpu; fi;"#,
             );
         }
     }
@@ -72,17 +75,17 @@ echo "===PROCS==="; ps aux --sort=-%cpu 2>/dev/null | head -11 || echo "";"#,
             _ => "false",
         };
         script.push_str(&format!(
-            "\necho \"===SVC:{svc}===\"; {check} >/dev/null 2>&1 && echo \"RUNNING\" || echo \"STOPPED\";"
+            "\necho '===SVC:{svc}==='; {check} >/dev/null 2>&1 && echo RUNNING || echo STOPPED;"
         ));
     }
 
     // LLM detection
     script.push_str(
-        "\necho \"===LLM===\"; pgrep -a llama-server 2>/dev/null | head -3 || echo \"\";",
+        "\necho '===LLM==='; pgrep -a llama-server 2>/dev/null | head -3 || true;",
     );
     if let Some(port) = config.ollama_port {
         script.push_str(&format!(
-            " curl -s --max-time 2 http://localhost:{port}/api/tags 2>/dev/null || echo \"\";"
+            " curl -s --max-time 2 http://localhost:{port}/api/tags 2>/dev/null || true;"
         ));
     }
 
@@ -112,6 +115,9 @@ pub async fn poll_node(config: &NodeConfig, timeout_secs: u64) -> NodeStatus {
     match result {
         Ok(Ok(output)) if output.status.success() => {
             let stdout = String::from_utf8_lossy(&output.stdout);
+            if config.id == "camelot" {
+                let _ = std::fs::write("/tmp/lc-camelot-raw.txt", stdout.as_ref());
+            }
             let (system, services) = parse_poll_output(&stdout, config);
             NodeStatus {
                 node_id: config.id.clone(),
